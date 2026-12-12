@@ -24,6 +24,30 @@
           "value": "猜想给出了恒等置换的偶置换根与奇置换根等数时必须满足的条件。推论 1.3 要求点数与其前一个整数之积的每个素因子整除根指数。猜想进一步要求这些素因子在根指数中的重数至少达到它们在该乘积中的重数。"
         }
       },
+      "review": {
+        "boundary_cases": "The smaller sizes zero and one each have signed count one. At size two the identity and the transposition both pass the power test for every positive even exponent and have opposite signs.",
+        "correspondence": {
+          "conclusion": "The number of points multiplied by its predecessor divides the root exponent in the natural numbers, with the full multiplicities of the prime factors of that product.",
+          "correspondence": "The frozen manuscript and Lean agree on the root count, the parameter domains, the group and sign operations, the vanishing premise, and the natural number divisibility conclusion.",
+          "definitions": "Section 1.1 on page two sums the integer signs over the permutations whose prescribed power equals the identity. Each such permutation contributes its sign once to the finite sum.",
+          "hypotheses": "The exponent is positive and even, and the symmetric group acts on at least two points. Lemma 2.1 uses the positive exponent convention. The last premise is that the signed count vanishes.",
+          "reviewer": "site-review-XR1B82K6T2Eq6_hN2vJw_aQ7rsahR7hkQ1qNMfhoKm4",
+          "scope": "The target covers the entire necessary condition for every admissible exponent and number of points. Rivera proves the prime divisor and bounded cases and supplies a counterexample to the converse.",
+          "source_statement": "Luis Manuel Rivera states Conjecture 1.4 in Section 1.2 on page three of the first arXiv version. It asks whether equal numbers of even and odd roots force the indicated full divisibility of the exponent."
+        },
+        "dependencies": "The target uses the imported Mathlib permutation group and its sign, a finite sum in the integers, and natural number arithmetic. Trureturing supplies the separate proof citation.",
+        "domains": "Both parameters are natural numbers. The symmetric group acts on a finite set, the signed sum is an integer, and divisibility is a relation on natural numbers.",
+        "evidence": {
+          "audit_sha256": "a5ced4f637eb25e6df6f3dda98b00979eafb2cadbce53bca54027ce9c975fb88",
+          "owner_pull_request": 1,
+          "proposal_sha256": "57a3f55a651cf7ec057ac1efdd9e9a351e2c61523dabb5c12aca513a991f0f90"
+        },
+        "nonvacuity": "Exponent two and size two satisfy every hypothesis, including vanishing of the signed count. The paper also gives vanishing at exponent six and size three.",
+        "preparer": "site-publication-4ad38ae9119cb85515d56e4d715de2c536975ff6",
+        "reviewer": "site-review-XR1B82K6T2Eq6_hN2vJw_aQ7rsahR7hkQ1qNMfhoKm4",
+        "source_sha256": "6c3e6deb7866dacf522830ee9231c6dc12c4ef8e1e16c990452e1129abde7b6a",
+        "target_digest": "cf877fd075f6babce62b968d43cc0d5a26202361a74fee0608be264d79526d9e"
+      },
       "source": {
         "authors": [
           "Luis Manuel Rivera"
@@ -34,7 +58,7 @@
         "revision": "4ad38ae9119cb85515d56e4d715de2c536975ff6",
         "sha256": "6c3e6deb7866dacf522830ee9231c6dc12c4ef8e1e16c990452e1129abde7b6a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf877fd075f6babce62b968d43cc0d5a26202361a74fee0608be264d79526d9e"
     }
   }

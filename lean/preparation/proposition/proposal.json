@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S_c$ be the symmetric group on $c$ points. For a positive integer $k$, define\n$$\nT_k(c)=\\sum_{\\substack{\\pi\\in S_c\\\\\\pi^k=1}}\\operatorname{sgn}(\\pi)\\in\\mathbb Z.\n$$\nHere $1$ is the identity permutation. The sum is the number of even $k$th roots of $1$ minus the number of odd $k$th roots.",
+      "id": "signed-root-count",
+      "lean_fragment": "noncomputable def RiveraConjecture14.signedRoots (k c : ℕ) : ℤ := by\n  classical\n  exact ∑ σ ∈ (Finset.univ : Finset (Equiv.Perm (Fin c))).filter (fun σ => σ ^ k = 1),\n    (Equiv.Perm.sign σ : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The power $\\pi^k$ uses composition in $S_c$, and the sign is interpreted in $\\mathbb Z$.",
+      "id": "group-and-sign-operations",
+      "lean_fragment": "exact ∑ σ ∈ (Finset.univ : Finset (Equiv.Perm (Fin c))).filter (fun σ => σ ^ k = 1),\n    (Equiv.Perm.sign σ : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variables $k$ and $c$ are natural numbers with $k>0$, $k$ even and $c\\ge 2$.",
+      "id": "quantified-domain",
+      "lean_fragment": "∀ k c : ℕ, 0 < k → Even k → 2 ≤ c →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rivera conjectures that for every positive even integer $k$ and every integer $c\\ge 2$,\n$$\nT_k(c)=0\\ \\Longrightarrow\\ c(c-1)\\mid k.\n$$",
+      "id": "vanishing-implies-divisibility",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k c : ℕ, 0 < k → Even k → 2 ≤ c →\n    RiveraConjecture14.signedRoots k c = 0 → c * (c - 1) ∣ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4ad38ae9119cb85515d56e4d715de2c536975ff6",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition expresses Rivera’s necessary condition for equal numbers of even and odd roots of the identity. For every positive even exponent and every number of points of at least two, balance forces the product of the number of points and its predecessor to divide the exponent.",
+      "credit": "Luis Manuel Rivera proposed the conjecture, proved the prime divisor condition, and checked full divisibility for numbers of points from two through forty. Trureturing records a Lean proof for all the exponents and numbers of points in the conjecture.",
+      "motivation": "The even and odd roots of the identity are equally numerous exactly when the integer sum of their signs vanishes. For an even exponent and any permutation that has roots, Rivera showed that this balance is determined by the number of fixed points.",
+      "statement": "Let $S_c$ be the symmetric group on $c$ points. For a positive integer $k$, define\n$$\nT_k(c)=\\sum_{\\substack{\\pi\\in S_c\\\\\\pi^k=1}}\\operatorname{sgn}(\\pi)\\in\\mathbb Z.\n$$\nHere $1$ is the identity permutation. The sum is the number of even $k$th roots of $1$ minus the number of odd $k$th roots. Rivera conjectures that for every positive even integer $k$ and every integer $c\\ge 2$,\n$$\nT_k(c)=0\\ \\Longrightarrow\\ c(c-1)\\mid k.\n$$",
+      "title": "Rivera’s Conjecture 1.4 on divisibility from balanced roots of the identity permutation"
+    },
+    "zh": {
+      "contribution": "形式化表述保留 Rivera 提出的必要条件。对任意正偶根指数和任意至少为二的点数，如果恒等置换的偶置换根与奇置换根等数，点数与其前一个整数的乘积必须整除根指数。",
+      "credit": "Luis Manuel Rivera 提出猜想，证明了素因子整除条件，并核实了点数从二到四十时的完整整除性。Trureturing 登记的 Lean 证明涵盖猜想中的全部根指数和点数。",
+      "motivation": "恒等置换的偶置换根与奇置换根等数，当且仅当这些根的整数符号和为零。Rivera 证明，当根指数是偶数且置换存在相应置换根时，根的奇偶等数由置换的不动点个数决定。",
+      "statement": "设 $S_c$ 为 $c$ 个点上的对称群。对正整数 $k$，定义\n$$\nT_k(c)=\\sum_{\\substack{\\pi\\in S_c\\\\\\pi^k=1}}\\operatorname{sgn}(\\pi)\\in\\mathbb Z.\n$$\n这里 $1$ 是恒等置换。此和等于 $1$ 的偶 $k$ 次根个数减去奇 $k$ 次根个数。Rivera 猜想，对每个正偶整数 $k$ 和每个满足 $c\\ge 2$ 的整数 $c$，都有\n$$\nT_k(c)=0\\ \\Longrightarrow\\ c(c-1)\\mid k.\n$$",
+      "title": "Rivera 猜想 1.4：恒等置换的奇偶根等数所蕴含的整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-123502-EE72-RiveraBalancedPermutationRootsDivisibility",
+  "review_scope": {
+    "boundary_cases": "The smaller sizes zero and one each have signed count one. At size two the identity and the transposition both pass the power test for every positive even exponent and have opposite signs.",
+    "correspondence": {
+      "conclusion": "The number of points multiplied by its predecessor divides the root exponent in the natural numbers, with the full multiplicities of the prime factors of that product.",
+      "correspondence": "The frozen manuscript and Lean agree on the root count, the parameter domains, the group and sign operations, the vanishing premise, and the natural number divisibility conclusion.",
+      "definitions": "Section 1.1 on page two sums the integer signs over the permutations whose prescribed power equals the identity. Each such permutation contributes its sign once to the finite sum.",
+      "hypotheses": "The exponent is positive and even, and the symmetric group acts on at least two points. Lemma 2.1 uses the positive exponent convention. The last premise is that the signed count vanishes.",
+      "reviewer": "site-review-XR1B82K6T2Eq6_hN2vJw_aQ7rsahR7hkQ1qNMfhoKm4",
+      "scope": "The target covers the entire necessary condition for every admissible exponent and number of points. Rivera proves the prime divisor and bounded cases and supplies a counterexample to the converse.",
+      "source_statement": "Luis Manuel Rivera states Conjecture 1.4 in Section 1.2 on page three of the first arXiv version. It asks whether equal numbers of even and odd roots force the indicated full divisibility of the exponent."
+    },
+    "dependencies": "The target uses the imported Mathlib permutation group and its sign, a finite sum in the integers, and natural number arithmetic. Trureturing supplies the separate proof citation.",
+    "domains": "Both parameters are natural numbers. The symmetric group acts on a finite set, the signed sum is an integer, and divisibility is a relation on natural numbers.",
+    "nonvacuity": "Exponent two and size two satisfy every hypothesis, including vanishing of the signed count. The paper also gives vanishing at exponent six and size three.",
+    "preparer": "site-publication-4ad38ae9119cb85515d56e4d715de2c536975ff6",
+    "reviewer": "site-review-XR1B82K6T2Eq6_hN2vJw_aQ7rsahR7hkQ1qNMfhoKm4",
+    "source_sha256": "6c3e6deb7866dacf522830ee9231c6dc12c4ef8e1e16c990452e1129abde7b6a",
+    "target_digest": "cf877fd075f6babce62b968d43cc0d5a26202361a74fee0608be264d79526d9e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luis Manuel Rivera"
+    ],
+    "locator": "First arXiv version, Section 1.2, Conjecture 1.4, printed and PDF page 3. Section 1.1 on page 2 defines the signed count of roots of the identity. Lemma 2.1 on page 5 uses a positive root exponent.",
+    "path": "README.md",
+    "prior_credit": "Luis Manuel Rivera proposed Conjecture 1.4. Corollary 1.3 proves that every prime factor of the number of points times its predecessor divides the root exponent. Proposition 1.5 verifies full divisibility for numbers of points from two through forty. Trureturing records a Lean proof of the complete conjecture for every admissible exponent and number of points.",
+    "revision": "4ad38ae9119cb85515d56e4d715de2c536975ff6",
+    "sha256": "6c3e6deb7866dacf522830ee9231c6dc12c4ef8e1e16c990452e1129abde7b6a"
+  },
+  "source_digest": "6c3e6deb7866dacf522830ee9231c6dc12c4ef8e1e16c990452e1129abde7b6a",
+  "sources": {
+    "README.md": {
+      "sha256": "6c3e6deb7866dacf522830ee9231c6dc12c4ef8e1e16c990452e1129abde7b6a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Perm.Sign\n\nopen scoped BigOperators\n\n/-- Rivera's signed count `Tₖ(c)` (arXiv:2611.38356v1, §1.1). -/\nnoncomputable def RiveraConjecture14.signedRoots (k c : ℕ) : ℤ := by\n  classical\n  exact ∑ σ ∈ (Finset.univ : Finset (Equiv.Perm (Fin c))).filter (fun σ => σ ^ k = 1),\n    (Equiv.Perm.sign σ : ℤ)\n\n/-- Rivera's Conjecture 1.4 (arXiv:2611.38356v1, §1.2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ k c : ℕ, 0 < k → Even k → 2 ≤ c →\n    RiveraConjecture14.signedRoots k c = 0 → c * (c - 1) ∣ k\n",
+    "state": "preparing",
+    "target_digest": "cf877fd075f6babce62b968d43cc0d5a26202361a74fee0608be264d79526d9e"
+  },
+  "target_id": "proposition"
+}

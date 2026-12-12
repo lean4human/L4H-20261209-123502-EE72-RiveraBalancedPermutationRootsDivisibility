@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At size zero or one the unique permutation is the identity and its sign is positive, as required by the original convention.",
+      "clause": "signed-root-count",
+      "conclusion": "The resulting integer is the difference of the two root counts, so its vanishing expresses their equality.",
+      "definitions": "The summands are integer signs. The positive terms come from even permutations and the negative terms from odd permutations.",
+      "dependencies": "The imported permutation type, its group power and sign, and the finite set filter and integer sum suffice for the definition.",
+      "hypotheses": "Membership is restricted precisely to permutations whose indicated power is the identity. Formalization of the conjecture applies this count to positive even exponents.",
+      "nonvacuity": "The identity always passes the filter. At size two with exponent two the transposition also passes and contributes the opposite sign.",
+      "quantifiers": "For each exponent and finite point set size the defining sum ranges over every permutation of that set, each counted once.",
+      "scope_and_credit": "Rivera defines the identity-root specialization in Section 1.1. It is the signed count used by his own Conjecture 1.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the identity permutation the power is again the identity and its integer sign is one, also in the trivial groups.",
+      "clause": "group-and-sign-operations",
+      "conclusion": "The same group contains both the permutation being powered and the identity on the right side of the test. The integer sign preserves cancellation.",
+      "definitions": "Multiplication in the permutation group is composition. Taking the power uses its group identity, and the sign is interpreted in the integers.",
+      "dependencies": "The group instance and the sign map come from Mathlib. Lean uses the integer coercion of the sign in the same finite sum.",
+      "hypotheses": "The filter tests equality to the identity in the permutation group. No extra sign or cycle condition is imposed on membership.",
+      "nonvacuity": "On two points the square of the transposition is the identity. Its integer sign is minus one and cancels the identity contribution.",
+      "quantifiers": "Composition and sign apply individually to each permutation of the fixed set of points, with the same exponent throughout the sum.",
+      "scope_and_credit": "The group and sign conventions express Rivera’s defining display on page two and the power convention in the preliminaries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower size bound includes two. The smallest positive even exponent is two, and exponent zero is excluded by the root exponent convention.",
+      "clause": "quantified-domain",
+      "conclusion": "For every pair in this domain the proposition asserts the implication from vanishing to full divisibility.",
+      "definitions": "Both parameters are natural numbers. The size is the cardinality of the underlying finite set on which permutations act.",
+      "dependencies": "Lean uses natural numbers, strict positivity, its standard even predicate, and the inclusive natural number order.",
+      "hypotheses": "The exponent is positive and even, and the number of points is at least two. These are the first three Lean premises.",
+      "nonvacuity": "The pair with exponent two and two points satisfies the domain restrictions and the signed count vanishes there.",
+      "quantifiers": "The target universally quantifies the exponent and number of points. The stated bounds restrict precisely the admissible pairs.",
+      "scope_and_credit": "The constraints follow from Section 1.1 and Conjecture 1.4 together with the positive exponent convention in Lemma 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two points the product is two. For eight points Rivera’s example at exponent fifty-six has nonzero signed count despite divisibility, so the converse fails.",
+      "clause": "vanishing-implies-divisibility",
+      "conclusion": "The product divides the exponent. All prime powers in the product are required, and the Lean implication follows the direction of the conjecture.",
+      "definitions": "The product consists of the number of points and its immediate predecessor. The size hypothesis makes natural subtraction agree with ordinary subtraction.",
+      "dependencies": "The conclusion uses natural multiplication, subtraction, and divisibility. Its only problem-specific definition is the signed count introduced above.",
+      "hypotheses": "The zero signed count is the final premise after positivity, parity, and the lower bound on the number of points.",
+      "nonvacuity": "The paper gives vanishing at three points with exponent six, where the product is six. The implication therefore has instances with a true premise.",
+      "quantifiers": "The necessary condition holds for each positive even exponent and each number of points at least two, with no upper bound on either parameter.",
+      "scope_and_credit": "The complete statement is Rivera’s Conjecture 1.4. Rivera’s corollary and bounded verification are partial results, and the fixed Trureturing theorem proves the full statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "57a3f55a651cf7ec057ac1efdd9e9a351e2c61523dabb5c12aca513a991f0f90",
+  "repository": "lean4human/L4H-20261209-123502-EE72-RiveraBalancedPermutationRootsDivisibility",
+  "reviewer_operation": "site-review-XR1B82K6T2Eq6_hN2vJw_aQ7rsahR7hkQ1qNMfhoKm4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Rivera’s first arXiv version supplies the complete original statement on page three, the signed root definition on page two, and the positive exponent convention in Lemma 2.1. The clauses account for the permutation group, the power filter and signed integer sum, the universal natural number parameters and their bounds, the zero premise, and the direction and full strength of the divisibility conclusion. The original observation at eight points and exponent fifty-six rules out a converse. The target covers the whole conjecture, with Rivera credited for the question and the partial results and Trureturing credited for the full formal proof.",
+  "source_digest": "6c3e6deb7866dacf522830ee9231c6dc12c4ef8e1e16c990452e1129abde7b6a",
+  "target_id": "proposition"
+}
