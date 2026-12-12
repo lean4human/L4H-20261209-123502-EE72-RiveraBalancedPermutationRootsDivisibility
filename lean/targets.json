@@ -16,23 +16,23 @@
         "en": {
           "statement": "Let $S_c$ be the symmetric group on $c$ points. For a positive integer $k$, define\n$$\nT_k(c)=\\sum_{\\substack{\\pi\\in S_c\\\\\\pi^k=1}}\\operatorname{sgn}(\\pi)\\in\\mathbb Z.\n$$\nHere $1$ is the identity permutation. The sum is the number of even $k$th roots of $1$ minus the number of odd $k$th roots. Rivera conjectures that for every positive even integer $k$ and every integer $c\\ge 2$,\n$$\nT_k(c)=0\\ \\Longrightarrow\\ c(c-1)\\mid k.\n$$",
           "title": "Rivera’s Conjecture 1.4 on divisibility from balanced roots of the identity permutation",
-          "value": "The conjecture constrains when the even and odd roots of the identity are equally numerous. It strengthens the prime-support condition in Corollary 1.3 by requiring k to contain every prime factor of c(c−1) with its full multiplicity."
+          "value": "The conjecture constrains when the even and odd roots of the identity are equally numerous. It strengthens the prime divisor condition in Corollary 1.3 by requiring the root exponent to contain every prime factor of the number of points times its predecessor with its full multiplicity."
         },
         "zh": {
           "statement": "设 $S_c$ 为 $c$ 个点上的对称群。对正整数 $k$，定义\n$$\nT_k(c)=\\sum_{\\substack{\\pi\\in S_c\\\\\\pi^k=1}}\\operatorname{sgn}(\\pi)\\in\\mathbb Z.\n$$\n这里 $1$ 是恒等置换。此和等于 $1$ 的偶 $k$ 次根个数减去奇 $k$ 次根个数。Rivera 猜想，对每个正偶整数 $k$ 和每个满足 $c\\ge 2$ 的整数 $c$，都有\n$$\nT_k(c)=0\\ \\Longrightarrow\\ c(c-1)\\mid k.\n$$",
           "title": "Rivera 猜想 1.4：恒等置换的奇偶根等数所蕴含的整除性",
-          "value": "猜想给出了恒等置换的奇、偶根个数相等时必须满足的条件。推论 1.3 要求 c(c−1) 的每个素因子整除 k，猜想进一步要求每个素因子在 k 中的重数至少达到它在 c(c−1) 中的重数。"
+          "value": "猜想给出了恒等置换的偶置换根与奇置换根等数时必须满足的条件。推论 1.3 要求点数与其前一个整数之积的每个素因子整除根指数。猜想进一步要求这些素因子在根指数中的重数至少达到它们在该乘积中的重数。"
         }
       },
       "source": {
         "authors": [
           "Luis Manuel Rivera"
         ],
-        "locator": "arXiv:2611.38356v1, §1.2, Conjecture 1.4, printed and PDF p. 3. The defining display for T_k(c) is in §1.1, p. 2. The root exponent satisfies k ≥ 1, as in Lemma 2.1, p. 5.",
+        "locator": "First arXiv version, Section 1.2, Conjecture 1.4, printed and PDF page 3. Section 1.1 on page 2 defines the signed count of roots of the identity. Lemma 2.1 on page 5 uses a positive root exponent.",
         "path": "README.md",
-        "prior_credit": "Rivera proposed Conjecture 1.4, proved that every prime divisor of c(c−1) divides k in Corollary 1.3, and verified full divisibility for 2 ≤ c ≤ 40 in Proposition 1.5. TrureTuring records a Lean proof of the unrestricted implication in RiveraSignedPermutationRoots.result.",
-        "revision": "eeab311f09df2cb84ad6068272e325369ca23048",
-        "sha256": "94f7adb25212f2cc5380ac7ef3c07ad0a1bb24ab968ebd95e1c4091acc54e0bb"
+        "prior_credit": "Luis Manuel Rivera proposed Conjecture 1.4. Corollary 1.3 proves that every prime factor of the number of points times its predecessor divides the root exponent. Proposition 1.5 verifies full divisibility for numbers of points from two through forty. Trureturing records a Lean proof of the complete conjecture for every admissible exponent and number of points.",
+        "revision": "4ad38ae9119cb85515d56e4d715de2c536975ff6",
+        "sha256": "6c3e6deb7866dacf522830ee9231c6dc12c4ef8e1e16c990452e1129abde7b6a"
       },
       "state": "preparing",
       "target_digest": "cf877fd075f6babce62b968d43cc0d5a26202361a74fee0608be264d79526d9e"
